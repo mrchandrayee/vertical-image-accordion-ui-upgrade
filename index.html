@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Responsive vertical image accordion UI with Basic and Premium interactive variants.">
+<title>Vertical Image Accordion UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>VERTICAL IMAGE ACCORDION<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo-section">
+    <h2>BASIC VERTICAL IMAGE ACCORDION</h2>
+    <div class="accordion basic-accordion" id="basic-accordion" aria-label="Basic vertical image accordion">
+      <button class="accordion-card active" data-index="0" aria-expanded="true" style="--photo:url('../assets/mountain.jpg')">
+        <img src="assets/mountain.jpg" alt="Mountain landscape with a hiker">
+        <span class="card-shade"></span><span class="number">01</span>
+        <span class="card-copy"><b>Mountain Adventure</b><small>Explore the peaks</small></span>
+      </button>
+      <button class="accordion-card" data-index="1" aria-expanded="false">
+        <img src="assets/city.jpg" alt="City street and skyline">
+        <span class="card-shade"></span><span class="number">02</span>
+        <span class="card-copy"><b>City Life</b><small>Discover the city</small></span>
+      </button>
+      <button class="accordion-card" data-index="2" aria-expanded="false">
+        <img src="assets/beach.jpg" alt="Sunny beach and ocean">
+        <span class="card-shade"></span><span class="number">03</span>
+        <span class="card-copy"><b>Beach Vibes</b><small>Feel the ocean</small></span>
+      </button>
+      <button class="accordion-card" data-index="3" aria-expanded="false">
+        <img src="assets/forest.jpg" alt="Green forest trail">
+        <span class="card-shade"></span><span class="number">04</span>
+        <span class="card-copy"><b>Forest Trek</b><small>Into the wild</small></span>
+      </button>
+      <button class="accordion-card" data-index="4" aria-expanded="false">
+        <img src="assets/sunset.jpg" alt="Orange sunset over the horizon">
+        <span class="card-shade"></span><span class="number">05</span>
+        <span class="card-copy"><b>Sunset Views</b><small>Chase golden hour</small></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="demo-section premium-section">
+    <h2>PREMIUM VERTICAL IMAGE ACCORDION</h2>
+    <div class="accordion premium-accordion" id="premium-accordion" aria-label="Premium vertical image accordion">
+      <button class="accordion-card active" data-index="0" aria-expanded="true">
+        <img src="assets/mountain.jpg" alt="Mountain landscape with a hiker">
+        <span class="card-shade"></span><span class="number">01</span>
+        <span class="card-copy"><b>Mountain Adventure</b><small>Witness breathtaking views and unforgettable moments above the clouds.</small><em>Explore Journey ↗</em></span>
+      </button>
+      <button class="accordion-card" data-index="1" aria-expanded="false">
+        <img src="assets/city.jpg" alt="City street and skyline"><span class="card-shade"></span><span class="number">02</span>
+        <span class="card-copy"><b>City Life</b><small>Discover the energy of the city.</small><em>Explore Journey ↗</em></span>
+      </button>
+      <button class="accordion-card" data-index="2" aria-expanded="false">
+        <img src="assets/beach.jpg" alt="Sunny beach and ocean"><span class="card-shade"></span><span class="number">03</span>
+        <span class="card-copy"><b>Beach Vibes</b><small>Find your peaceful escape.</small><em>Explore Journey ↗</em></span>
+      </button>
+      <button class="accordion-card" data-index="3" aria-expanded="false">
+        <img src="assets/forest.jpg" alt="Green forest trail"><span class="card-shade"></span><span class="number">04</span>
+        <span class="card-copy"><b>Forest Trek</b><small>Reconnect with nature.</small><em>Explore Journey ↗</em></span>
+      </button>
+      <button class="accordion-card" data-index="4" aria-expanded="false">
+        <img src="assets/sunset.jpg" alt="Orange sunset over the horizon"><span class="card-shade"></span><span class="number">05</span>
+        <span class="card-copy"><b>Sunset Views</b><small>Watch the sky turn golden.</small><em>Explore Journey ↗</em></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="code-preview" aria-label="HTML CSS and JavaScript source preview">
+    <div class="code-window"><div class="window-head"><i></i><i></i><i></i><span>HTML</span></div>
+      <pre><code>&lt;div class="accordion"&gt;
+  &lt;button class="accordion-card active"&gt;
+    &lt;img src="assets/mountain.jpg"
+      alt="Mountain landscape"&gt;
+    &lt;span class="number"&gt;01&lt;/span&gt;
+    &lt;div class="card-copy"&gt;
+      &lt;b&gt;Mountain Adventure&lt;/b&gt;
+      &lt;small&gt;Explore the peaks&lt;/small&gt;
+    &lt;/div&gt;
+  &lt;/button&gt;
+  &lt;!-- Repeat for each image --&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="code-window"><div class="window-head"><i></i><i></i><i></i><span>CSS</span></div>
+      <pre><code>.accordion {
+  display: flex;
+  gap: 8px;
+  height: 230px;
+}
+.accordion-card {
+  position: relative;
+  flex: 0.7;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: flex .55s ease;
+}
+.accordion-card.active {
+  flex: 5;
+}
+.accordion-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-copy {
+  position: absolute;
+  bottom: 18px;
+  left: 16px;
+}</code></pre>
+    </div>
+    <div class="code-window code-js"><div class="window-head"><i></i><i></i><i></i><span>JavaScript</span></div>
+      <pre><code>function activateCard(cards, selected) {
+  cards.forEach((card, index) =&gt; {
+    const active = index === selected;
+    card.classList.toggle("active", active);
+    card.setAttribute("aria-expanded", active);
+  });
+}
+
+document.querySelectorAll(".accordion").forEach(group =&gt; {
+  const cards = [...group.querySelectorAll(".accordion-card")];
+  cards.forEach((card, index) =&gt; {
+    card.addEventListener("click", () =&gt;
+      activateCard(cards, index)
+    );
+  });
+});</code></pre>
+    </div>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION ✦</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
